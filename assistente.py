@@ -10,10 +10,10 @@ from dotenv import load_dotenv
 import os
 from time import sleep
 
-load_dotenv()
-openai_key = os.getenv('OPEN_AI_TOKEN')
 
-# Inicializa o cliente da OpenAI
+load_dotenv()
+
+openai_key = os.getenv('OPEN_AI_TOKEN')
 client = OpenAI(api_key=openai_key)
 
 def verificar_conexao_openai():
@@ -28,10 +28,12 @@ def verificar_conexao_openai():
         print(e)
         sys.exit(1)
 
+
 def capturar_tela():
     screenshot = pyautogui.screenshot()
     screenshot_cv = cv2.cvtColor(np.array(screenshot), cv2.COLOR_RGB2BGR)
     return screenshot_cv
+
 
 def selecionar_area(imagem_cv, largura_tela=800, altura_tela=600):
     # Redimensiona imagem para exibir janela menor
@@ -59,6 +61,7 @@ def selecionar_area(imagem_cv, largura_tela=800, altura_tela=600):
 
     return (x_original, y_original, w_original, h_original)
 
+
 def recortar_imagem(imagem_cv, roi):
     x, y, w, h = roi
     recorte = imagem_cv[y:y+h, x:x+w]
@@ -66,12 +69,14 @@ def recortar_imagem(imagem_cv, roi):
     imagem = Image.fromarray(recorte_rgb)
     return imagem
 
+
 def converter_para_base64(imagem):
     buffer = io.BytesIO()
     imagem.save(buffer, format="PNG")
     imagem_bytes = buffer.getvalue()
     base64_str = base64.b64encode(imagem_bytes).decode("utf-8")
     return f"data:image/png;base64,{base64_str}"
+
 
 def enviar_imagem_para_openai(image_base64, pergunta):
     print("Enviando imagem e pergunta para a OpenAI...")
@@ -94,6 +99,7 @@ def enviar_imagem_para_openai(image_base64, pergunta):
         print(e)
         sys.exit(1)
 
+
 def main():
     verificar_conexao_openai()
 
@@ -113,6 +119,7 @@ def main():
     print("-" * 40)
     print(resposta)
     print("-" * 40)
+
 
 if __name__ == "__main__":
     main()
